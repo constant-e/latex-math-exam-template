@@ -4,11 +4,14 @@
 
 % 页边距
 \geometry{
-    left=2cm,
-    right=2cm,
-    top=2cm,
-    bottom=2cm
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
 }
+
+% 行距
+\linespread{1.5}
 
 % section格式
 \renewcommand{\thesection}{\chinese{section}}
@@ -16,11 +19,12 @@
 
 % 自定义命令
 \def\mycenter#1{\begin{center} \bf \sffamily \large #1 \end{center}}
+\def\myfrac#1#2{\displaystyle{\frac{#1}{#2}}}  % 行内分数
 
 % 页码
 \pagestyle{fancy}
 \fancyhf{}
-\cfoot{数学试卷\ 第\thepage 页\ 共\pageref{LastPage}\ 页}
+\cfoot{\small 数学试卷\ 第\thepage 页\ 共\pageref{LastPage}\ 页}
 \renewcommand{\headrulewidth}{0pt}
 
 % 题目格式. III太宽了，稍作调整
@@ -54,11 +58,18 @@
 
 \setmainfont{Times New Roman}
 
+% 选择题等宽
+% 1*4
+\newlength{\colwidtha}
+\setlength{\colwidtha}{\dimexpr ((\linewidth - 2em) - 3\tabcolsep)/4 \relax}
+
+% 2*2
+\newlength{\colwidthb}
+\setlength{\colwidthb}{\dimexpr ((\linewidth - 2em) - \tabcolsep)/2 \relax}
+
 \begin{center}
-    \large 某某学校xxxx-xxxx学年xx考试 \\
-    \begin{tabular}{@{}p{0.4\textwidth} c p{0.4\textwidth}@{}}
-        & \Large \bf \sffamily 数学试卷 & \hfill \small xxxx.xx
-    \end{tabular}
+    \Large 某某学校xxxx-xxxx学年xx考试 \\
+    \makebox[3em]{} \hfill {\LARGE \bf \sffamily 数学试卷} \hfill \makebox[3em]{\small xxxx.xx}
 \end{center}
 
 本试卷共\pageref{LastPage}\ 页，150分。考试时长120分钟。考生务必将答案答在答题纸上，在试卷上作答无效。考试结束后，将本试卷和答题纸一并交回。
@@ -69,92 +80,92 @@
 \begin{question}[resume]
     % 1
     \item 选择题 \\
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+    \begin{tabular*}{\linewidth}{@{} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{}}
         A. 1 &
         B. 2 &
         C. 3 &
-        D. 4 &
+        D. 4
     \end{tabular*}
 
     % 2
     \item 选择题 \\
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+    \begin{tabular*}{\linewidth}{@{} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{}}
         A. 1 &
         B. 2 &
         C. 3 &
-        D. 4 &
+        D. 4
     \end{tabular*}
 
     % 3
     \item 选择题 \\
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+    \begin{tabular*}{\linewidth}{@{} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{}}
         A. 1 &
         B. 2 &
         C. 3 &
-        D. 4 &
+        D. 4
     \end{tabular*}
 
     % 4
     \item 选择题 \\
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+    \begin{tabular*}{\linewidth}{@{} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{\hspace{\tabcolsep}} p{\colwidtha} @{}}
         A. 1 &
         B. 2 &
         C. 3 &
-        D. 4 &
+        D. 4
     \end{tabular*}
 
     % 5
     \item 选择题 \\
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    \begin{tabular*}{\linewidth}{@{} p{\colwidthb} @{\hspace{\tabcolsep}} p{\colwidthb} @{}}
         A. 1 &
-        B. 2 & \\
+        B. 2 \\
         C. 3 &
-        D. 4 &
+        D. 4
     \end{tabular*}
 
     % 6
     \item 选择题 \\
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    \begin{tabular*}{\linewidth}{@{} p{\colwidthb} @{\hspace{\tabcolsep}} p{\colwidthb} @{}}
         A. 1 &
-        B. 2 & \\
+        B. 2 \\
         C. 3 &
-        D. 4 &
+        D. 4
     \end{tabular*}
 
     % 7
     \item 选择题 \\
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    \begin{tabular*}{\linewidth}{@{} p{\colwidthb} @{\hspace{\tabcolsep}} p{\colwidthb} @{}}
         A. 1 &
-        B. 2 & \\
+        B. 2 \\
         C. 3 &
-        D. 4 &
+        D. 4
     \end{tabular*}
 
     % 8
     \item 选择题 \\
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    \begin{tabular*}{\linewidth}{@{} p{\colwidthb} @{\hspace{\tabcolsep}} p{\colwidthb} @{}}
         A. 1 &
-        B. 2 & \\
+        B. 2 \\
         C. 3 &
-        D. 4 &
+        D. 4
     \end{tabular*}
 
     % 9
     \item 选择题 \\
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
-        A. 1 & \\
-        B. 2 & \\
-        C. 3 & \\
-        D. 4 &
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l@{}}
+        A. 1 \\
+        B. 2 \\
+        C. 3 \\
+        D. 4
     \end{tabular*}
 
     % 10
     \item 选择题 \\
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
-        A. 1 & \\
-        B. 2 & \\
-        C. 3 & \\
-        D. 4 &
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l@{}}
+        A. 1 \\
+        B. 2 \\
+        C. 3 \\
+        D. 4
     \end{tabular*}
 \end{question}
 
