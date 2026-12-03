@@ -17,7 +17,7 @@
 编译：xelatex两遍
 
 常用接口：
-- `\examsetup{region=,years=,term=,subject=,date=,notice=,footer=,seal=}`
+- `\examsetup{region=,term=,name=,subject=,date=,notice=,footer=,seal=}`
 - `\makeexamheader`
 - `\exampart{第一部分}{（选择题　共40分）}`（页中使用`\examparttop`保留段前距）
 - `\examheading{一、选择题共 10 小题，……}`

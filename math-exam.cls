@@ -13,7 +13,7 @@
 %% 版式参数不随字体变化；装有方正字体时即为原卷字形。
 %%
 %% 常用接口：
-%%   \examsetup{region=,years=,term=,subject=,date=,notice=,footer=,seal=}
+%%   \examsetup{region=,term=,name=,subject=,date=,notice=,footer=,seal=}
 %%   \makeexamheader
 %%   \exampart{第一部分}{（选择题　共40分）}    % 页中使用 \examparttop 保留段前距
 %%   \examheading{一、选择题共 10 小题，……}
@@ -231,8 +231,8 @@
 %% ==================================================================
 \ExplSyntaxOn
 \tl_new:N \l_exam_region_tl
-\tl_new:N \l_exam_years_tl
 \tl_new:N \l_exam_term_tl
+\tl_new:N \l_exam_name_tl
 \tl_new:N \l_exam_subject_tl
 \tl_new:N \l_exam_date_tl
 \tl_new:N \l_exam_notice_tl
@@ -242,8 +242,8 @@
 \keys_define:nn { exam }
   {
     region  .tl_set:N = \l_exam_region_tl,
-    years   .tl_set:N = \l_exam_years_tl,
     term    .tl_set:N = \l_exam_term_tl,
+    name    .tl_set:N = \l_exam_name_tl,
     subject .tl_set:N = \l_exam_subject_tl,
     date    .tl_set:N = \l_exam_date_tl,
     notice  .tl_set:N = \l_exam_notice_tl,
@@ -275,8 +275,8 @@
 %% 缺省值（示例卷取值；换卷时在导言区用 \examsetup 覆盖）
 \examsetup{
   region  = 海淀区,
-  years   = 2025—2026,
-  term    = 学年第二学期期中练习,
+  term    = 2025—2026学年第二学期,
+  name    = 期中练习,
   subject = 高三数学,
   date    = {2026. 04},
   footer  = 高三年级（数学）,
@@ -303,7 +303,7 @@
     \vspace*{\exam@headtop}%
     \nointerlineskip
     \hbox to \hsize{\hss\smash{\exam@titlefont
-      \examvalue{region}\examvalue{years}\examvalue{term}}\hss}%
+      \examvalue{region}\examvalue{term}\examvalue{name}}\hss}%
     \vspace{\exam@titlesep}\nointerlineskip
     \hbox to \hsize{\hss\smash{\exam@subjectfont\examvalue{subject}}\hss
       \makebox[0pt][r]{\smash{\exam@datefont\examvalue{date}}}}%
