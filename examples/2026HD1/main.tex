@@ -12,7 +12,7 @@
   date    = {2026. 04},
   footer  = 高三年级（数学）,
   seal    = 数,
-  notice  = {本试卷共6页，150分。考试时长120分钟。考生务必将答案答在答题卡上，在试卷上作答无效。考试结束后，将本试卷和答题卡一并交回。}
+  notice  = {本试卷共\pageref{LastPage}页，\examscore{total}分。考试时长120分钟。考生务必将答案答在答题卡上，在试卷上作答无效。考试结束后，将本试卷和答题卡一并交回。}
 }
 
 \begin{document}
@@ -22,7 +22,8 @@
 %% ============================================================
 \exampart{第一部分}{（选择题　共40分）}
 
-\examheading{一、选择题共10小题，每小题4分，共40分。在每小题列出的四个选项中，选出符合题目要求的一项。}
+\examsetup{points=4}
+\examsection{选择题}{共10小题，每小题4分，共\examscore{section}分。在每小题列出的四个选项中，选出符合题目要求的一项。}
 
 \question{已知全集$U=\{x\mid |x-1|<3\}$，$A=\{x\mid x^2<4\}$，则$\complement_U A=$}
 \begin{options}
@@ -110,7 +111,8 @@
 \newpage
 \exampart{第二部分}{（非选择题　共110分）}
 
-\examheading{二、填空题共5小题，每小题5分，共25分。}
+\examsetup{points=5}
+\examsection{填空题}{共5小题，每小题5分，共\examscore{section}分。}
 
 \question{若复数$z$满足$\dfrac{z}{\mathrm{i}}+\mathrm{i}=2$，则$z=\blank$，$|\bar z|=\blank$．}
 
@@ -131,7 +133,7 @@
 \examindent{25bp}{0bp}{其中所有正确结论的序号是\blank．}
 
 %% ============================================================
-\examheading{三、解答题共6小题，共85分。解答应写出文字说明，演算步骤或证明过程。}
+\examsection[gap=24bp]{解答题}{共6小题，共\examscore{section}分。解答应写出文字说明，演算步骤或证明过程。}
 
 \bigquestion{13}{已知函数$f(x)=A\sin(\omega x+\dfrac{\pi}{3})$（$\omega>0$）两个相邻零点的距离为$\dfrac{\pi}{2}$，且$f(0)=\dfrac{\sqrt{3}}{2}$．}
 \subquestion{求$A$，$\omega$的值；}
